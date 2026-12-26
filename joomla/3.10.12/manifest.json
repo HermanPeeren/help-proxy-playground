@@ -1,0 +1,9 @@
+{
+    "joomla": "3.10.12",
+    "driver": "mysqlonsqlite",
+    "built": "2026-12-26T10:51:04+00:00",
+    "siteZip": 8974782,
+    "mediaFiles": 1236,
+    "mediaBytes": 10061149,
+    "packageIndex": "package-index.json"
+}
