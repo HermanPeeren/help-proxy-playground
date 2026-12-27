@@ -2,15 +2,45 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Joomla Help pages through the new proxy</title>
-<style>body{font:1.1rem/1.6 system-ui,sans-serif;max-width:42rem;margin:3rem auto;padding:0 1rem;color:#1c2b3a}a.go{display:inline-block;margin:.3rem .5rem .3rem 0;padding:.6rem 1rem;background:#1f4b8f;color:#fff;text-decoration:none;border-radius:.4rem}code{background:#eef2f7;padding:.1rem .3rem}</style>
-<h1>Joomla Help pages through the new proxy</h1>
-<p>A Joomla site in your browser, logged in on a page of the administrator. Click <strong>Help</strong> in the toolbar: the Help page comes from the staging version of the help proxy, <code>help-staging.hermanpeeren.nl</code>.</p>
+<title>Demo: Joomla Help pages from the guide</title>
+<style>body{font:1.1rem/1.6 system-ui,sans-serif;max-width:48rem;margin:3rem auto;padding:0 1rem;color:#1c2b3a}h1{line-height:1.2}h2{margin-top:2.2rem}a.go{display:inline-block;margin:.3rem .5rem .3rem 0;padding:.6rem 1rem;background:#1f4b8f;color:#fff;text-decoration:none;border-radius:.4rem}table{border-collapse:collapse;width:100%}th,td{border:1px solid #c5d0dc;padding:.45rem .7rem;text-align:left;vertical-align:top}thead th{background:#eef2f7}tbody th{font-weight:600}</style>
+<h1>Demo: Joomla Help pages from the guide</h1>
+<p>The <strong>Help</strong> button in Joomla opens a page through help.joomla.org. That page now comes from the wiki, docs.joomla.org. In the new version it comes from <a href="https://guide.joomla.org/">guide.joomla.org</a>. Nothing changes in Joomla or in existing sites.</p>
+
+<h2>1. Try the Help button</h2>
+<p>These buttons start a Joomla site in your browser, logged in on the list of articles. Click <strong>Help</strong> in the toolbar.</p>
 <p><a class="go" href="./?joomla=6.2&amp;url=/administrator/index.php%3Foption%3Dcom_content%26view%3Darticles">Joomla 6</a>
 <a class="go" href="./?joomla=3.10&amp;php=8.3&amp;url=/administrator/index.php%3Foption%3Dcom_content%26view%3Darticles">Joomla 3</a></p>
-<ul>
-<li>Joomla 6: the page of the <a href="https://guide.joomla.org/">User Guide</a>.</li>
-<li>Joomla 3: a static copy of the page of the old wiki.</li>
-</ul>
-<p>Starting takes some seconds. Changes stay in your browser. This is a temporary demonstration, not an official Joomla site.</p>
+<p>Starting takes some seconds. Changes stay in your browser.</p>
+
+<h2>2. Compare now and new</h2>
+<table>
+<thead>
+<tr><th scope="col">Help page</th><th scope="col">Now</th><th scope="col">New</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Articles, in Polish</th><td><a href="https://help.joomla.org/proxy?keyref=Help62:Articles&amp;lang=pl">Wiki page</a>, in English</td><td><a href="https://help-staging.hermanpeeren.nl/proxy?keyref=Help62:Articles&amp;lang=pl">Guide page</a>, in Polish</td></tr>
+<tr><th scope="row">Articles, in Persian</th><td><a href="https://help.joomla.org/proxy?keyref=Help62:Articles&amp;lang=fa">Wiki page</a></td><td><a href="https://help-staging.hermanpeeren.nl/proxy?keyref=Help62:Articles&amp;lang=fa">Guide page</a>, from right to left</td></tr>
+<tr><th scope="row">Joomla 3, article list</th><td><a href="https://help.joomla.org/proxy?keyref=Help310:Content_Article_Manager&amp;lang=en">Wiki page</a></td><td><a href="https://help-staging.hermanpeeren.nl/proxy?keyref=Help310:Content_Article_Manager&amp;lang=en">Static copy</a>, in English</td></tr>
+<tr><th scope="row">Joomla 2.5</th><td><a href="https://help.joomla.org/proxy?keyref=Help25:Content_Article_Manager&amp;lang=en">Page now</a></td><td><a href="https://help-staging.hermanpeeren.nl/proxy?keyref=Help25:Content_Article_Manager&amp;lang=en">Notice</a> that this version is no longer supported</td></tr>
+</tbody>
+</table>
+<p><a href="https://help-staging.hermanpeeren.nl/test">Try all help pages</a>: choose a version, type a language code such as <code>nl</code> or <code>fr</code>, and select a page.</p>
+
+<h2>3. How it works</h2>
+<ol>
+<li>Joomla sends the version, the name of the help page and the language, as it does now.</li>
+<li>A list in the new version gives the page in the guide. Joomla 4.0 to 6.2 use 231 names, and all of them have a page.</li>
+<li>The page in the guide says where its translations are. If there is no translation, the English page is shown.</li>
+<li>Pages are kept for an hour. If the guide can't be reached, the last copy is shown, for up to 30 days.</li>
+</ol>
+
+<h2>4. The plan</h2>
+<ol>
+<li><strong>Review:</strong> a pull request to the repository of help.joomla.org.</li>
+<li><strong>Prepare the server:</strong> check that it can read the guide, and add the new settings.</li>
+<li><strong>Switch:</strong> merging the pull request updates help.joomla.org. Every Joomla site then gets the new help pages. To go back, we revert the merge.</li>
+<li><strong>After the switch:</strong> the Help buttons no longer need the wiki.</li>
+</ol>
+<p>This is a temporary demonstration on a test server, not an official Joomla site.</p>
 </html>
